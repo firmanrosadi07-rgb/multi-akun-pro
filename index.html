@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Multi Akun Pro</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+
+  <header class="app-header">
+    <div class="logo" aria-hidden="true">M</div>
+    <div class="header-text">
+      <h1>Multi Akun</h1>
+      <p>Kelola &amp; buka Muse lebih cepat</p>
+    </div>
+    <button class="icon-btn" id="bellBtn" aria-label="Notifikasi" title="Notifikasi">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
+      <span class="bell-dot" aria-hidden="true"></span>
+    </button>
+  </header>
+
+  <main>
+    <!-- ============ BERANDA ============ -->
+    <section id="view-beranda" class="view active">
+      <div class="credit-card">
+        <div class="credit-main">
+          <div class="wallet-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7H4a2 2 0 0 1 0-4h14a2 2 0 0 1 2 2v2z"/><path d="M4 7v12a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V9"/><circle cx="16.5" cy="14" r="1" fill="currentColor"/></svg>
+          </div>
+          <div class="credit-text">
+            <span class="credit-label">Sisa Kredit</span>
+            <div class="credit-value"><span id="balanceValue">1.250</span> <small>kredit</small></div>
+            <p class="credit-hint" id="imagesHint">Cukup untuk ± 62 gambar</p>
+          </div>
+          <button class="btn-topup" id="topupBtn">Top Up <span class="plus-circle" aria-hidden="true">+</span></button>
+        </div>
+        <button class="link-btn small" id="editBalanceBtn">Ubah saldo manual</button>
+        <div class="coins-deco" aria-hidden="true">
+          <span class="coin c1"></span><span class="coin c2"></span><span class="coin c3"></span>
+        </div>
+      </div>
+
+      <div class="section-head">
+        <h2><span class="spark" aria-hidden="true">✦</span> Daftar Muse</h2>
+        <button class="link-btn" id="addAccountBtnTop">⊕ Tambah Akun</button>
+      </div>
+
+      <div id="accountList"></div>
+
+      <button class="btn-dashed" id="addAccountBtn">⊕ Tambah Akun Muse</button>
+
+      <p class="safe-note">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+        Semua akun tersimpan aman di perangkat ini.
+      </p>
+    </section>
+
+    <!-- ============ RIWAYAT ============ -->
+    <section id="view-riwayat" class="view">
+      <h2 class="page-title">Riwayat</h2>
+      <p class="page-sub">Semua pemakaian dan penambahan kredit, terbaru di atas.</p>
+      <div class="summary-row" id="historySummary"></div>
+      <div id="historyList"></div>
+      <button class="btn-ghost block" id="clearHistoryBtn">Hapus riwayat</button>
+    </section>
+
+    <!-- ============ KREDIT ============ -->
+    <section id="view-kredit" class="view">
+      <h2 class="page-title">Kredit</h2>
+      <p class="page-sub">Saldo saat ini: <strong id="kreditBalance">1.250</strong> kredit (± <span id="kreditImages">62</span> gambar)</p>
+
+      <div class="package-grid">
+        <button class="package" data-amount="500">
+          <span class="pkg-amount">500</span><span class="pkg-unit">kredit</span>
+          <span class="pkg-note">± 25 gambar</span>
+        </button>
+        <button class="package popular" data-amount="1250">
+          <span class="pkg-badge">Paling populer</span>
+          <span class="pkg-amount">1.250</span><span class="pkg-unit">kredit</span>
+          <span class="pkg-note">± 62 gambar</span>
+        </button>
+        <button class="package" data-amount="2500">
+          <span class="pkg-amount">2.500</span><span class="pkg-unit">kredit</span>
+          <span class="pkg-note">± 125 gambar</span>
+        </button>
+      </div>
+
+      <div class="card">
+        <h3>Isi kredit manual</h3>
+        <div class="row">
+          <input type="number" id="manualAmount" min="1" step="1" placeholder="Jumlah kredit" inputmode="numeric">
+          <button class="btn-gold" id="manualTopupBtn">Tambah</button>
+        </div>
+        <p class="hint">1 gambar = 20 kredit. Top up langsung menambah saldo dan tercatat di Riwayat.</p>
+      </div>
+    </section>
+
+    <!-- ============ PROFIL ============ -->
+    <section id="view-profil" class="view">
+      <h2 class="page-title">Profil</h2>
+      <div class="card profile-card">
+        <div class="logo big" aria-hidden="true">M</div>
+        <h3>Multi Akun Pro</h3>
+        <p class="muted">Versi 1.0.0</p>
+        <p>Aplikasi pengelola akun Muse dan kredit gambar. Semua data tersimpan di perangkat ini (localStorage) — tidak ada server, tidak ada kata sandi, dan tidak ada login otomatis. Tombol "Buka Muse" hanya membuka situs muse.ai di tab baru.</p>
+        <ul class="info-list">
+          <li><span>Akun terdaftar</span><strong id="profileAccounts">3</strong></li>
+          <li><span>Total terpakai</span><strong id="profileUsed">575 kredit</strong></li>
+          <li><span>Sisa kredit</span><strong id="profileBalance">1.250 kredit</strong></li>
+        </ul>
+      </div>
+      <div class="card danger">
+        <h3>Zona Berbahaya</h3>
+        <p>Menghapus semua data akan mengembalikan aplikasi ke data contoh awal (saldo 1.250 kredit, Muse 1–3).</p>
+        <button class="btn-danger" id="wipeBtn">Hapus Semua Data</button>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav" aria-label="Navigasi utama">
+    <button class="nav-item active" data-view="beranda">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+      <span>Beranda</span>
+    </button>
+    <button class="nav-item" data-view="riwayat">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.5-3.5L6 23"/></svg>
+      <span>Riwayat</span>
+    </button>
+    <button class="nav-item" data-view="kredit">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+      <span>Kredit</span>
+    </button>
+    <button class="nav-item" data-view="profil">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      <span>Profil</span>
+    </button>
+  </nav>
+</div>
+
+<!-- Modal: tambah / ubah akun -->
+<div class="modal" id="accountModal" hidden>
+  <div class="modal-card">
+    <h3 id="accountModalTitle">Tambah Akun</h3>
+    <form id="accountForm">
+      <input type="hidden" id="accountId">
+      <label>Nama akun
+        <input type="text" id="accountName" placeholder="cth: Muse 1" required maxlength="40">
+      </label>
+      <label>Email
+        <input type="email" id="accountEmail" placeholder="cth: muse1@gmail.com" required maxlength="80">
+      </label>
+      <label>Status
+        <select id="accountStatus">
+          <option value="aktif">Aktif</option>
+          <option value="tidak">Tidak Aktif</option>
+        </select>
+      </label>
+      <div class="modal-actions">
+        <button type="button" class="btn-ghost" data-close>Batal</button>
+        <button type="submit" class="btn-gold">Simpan</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Modal: tambah prompt -->
+<div class="modal" id="promptModal" hidden>
+  <div class="modal-card">
+    <h3 id="promptModalTitle">Tambah Prompt</h3>
+    <form id="promptForm">
+      <input type="hidden" id="promptAccountId">
+      <label>Judul prompt
+        <input type="text" id="promptTitle" placeholder="cth: Foto produk kopi" required maxlength="60">
+      </label>
+      <label>Isi prompt
+        <textarea id="promptText" rows="4" placeholder="Tulis prompt lengkap di sini..." required maxlength="1000"></textarea>
+      </label>
+      <div class="modal-actions">
+        <button type="button" class="btn-ghost" data-close>Batal</button>
+        <button type="submit" class="btn-gold">Simpan Prompt</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Modal: ubah saldo manual -->
+<div class="modal" id="balanceModal" hidden>
+  <div class="modal-card">
+    <h3>Ubah Saldo Manual</h3>
+    <form id="balanceForm">
+      <label>Saldo baru (kredit)
+        <input type="number" id="balanceInput" min="0" step="1" required inputmode="numeric">
+      </label>
+      <p class="hint">Saldo diubah langsung tanpa menambah riwayat top up.</p>
+      <div class="modal-actions">
+        <button type="button" class="btn-ghost" data-close>Batal</button>
+        <button type="submit" class="btn-gold">Simpan</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+
+<script src="app.js"></script>
+</body>
+</html>
