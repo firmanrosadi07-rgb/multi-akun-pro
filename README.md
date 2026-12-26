@@ -54,3 +54,20 @@ multi-akun-pro/
   login otomatis, dan **tidak** mengakses sesi akun Muse mana pun.
 - Ini adalah aplikasi pengelola akun dan prompt, bukan aplikasi login
   multi-akun.
+
+## Buka banyak Muse (launcher Windows)
+
+Aplikasi web di atas **tidak bisa** login ke Muse. Supaya Bos bisa membuka
+banyak akun Muse sekaligus, pakai launcher di folder `launcher-windows/`:
+
+- `launcher-windows/buka-muse.bat` — pilih nomor 1/2/3, muse.ai terbuka
+  di profil Chrome yang berbeda, tiap profil sudah login dengan akun
+  Musenya sendiri.
+- `launcher-windows/README.md` — panduan lengkap: cara membuat profil
+  Chrome per akun, login sekali di tiap profil, dan cara mengubah
+  pemetaan profil kalau urutannya berbeda.
+
+Cara kerjanya aman: login tetap dipegang Chrome, tidak ada kata sandi
+yang disimpan aplikasi ini. Launcher ini khusus laptop Windows; di HP
+tetap satu browser satu akun (Chrome = Muse pertama, Samsung Internet
+= Ren).
